@@ -1,0 +1,136 @@
+/* Resetting box model and spacing for consistency */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Centering the calculator in the middle of the screen */
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #297373;
+}
+
+/* Calculator container styling */
+.calculator {
+    height: 70vh;
+
+    /* Fixed width to prevent calculator from stretching when long expressions are typed */
+    width: 300px;
+
+    /* Responsive on smaller devices */
+    max-width: 90vw;
+
+    /* Maintaining calculator shape */
+    aspect-ratio: 1/2;
+
+    /* Ensures children stack vertically */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top display screen (typing + result) */
+.cal-screen {
+    height: 30%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    border: 2px solid black;
+    background-color: #e6e6e6;
+}
+
+/* Typing area styling */
+#typing {
+    height: 40%;
+    width: 100%;
+    text-align: right;
+    padding: 5px;
+    font-size: clamp(14px, 3vw, 28px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scroll-behavior: smooth;
+    position: relative;  /* Needed for pseudo element */
+}
+
+/* Blinking cursor effect */
+#typing::after {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background-color: black;
+    margin-left: 4px;
+    animation: blink 1s step-start infinite;
+    vertical-align: bottom;
+    position: relative;
+}
+
+/* Blinking keyframes */
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* Result area styling */
+#result {
+    height: 40%;
+    width: 100%;
+    text-align: right;
+    padding: 5px;
+
+    /* Same behavior as typing for consistency */
+    font-size: clamp(14px, 3vw, 28px);
+    overflow-x: auto;
+    white-space: nowrap;
+}
+#typing, #result {
+    overflow-x: auto;           /* Enables horizontal scrolling */
+    white-space: nowrap;        /* Prevents wrapping */
+    font-size: clamp(14px, 3vw, 28px);
+    padding: 5px;
+
+    /* Optional: Smooth scrolling on overflow */
+    scroll-behavior: smooth;
+}
+
+
+/* Optional: Hides scrollbars for cleaner UI */
+#typing::-webkit-scrollbar,
+#result::-webkit-scrollbar {
+    display: none;
+}
+
+/* Button grid area */
+.keys {
+    height: 70%;
+    display: flex;
+    flex-wrap: wrap;
+    border: 0.5px solid black;
+}
+
+/* Individual button containers */
+.buttons {
+    height: 20%;         /* 5 rows → 100% / 5 = 20% */
+    width: 25%;          /* 4 columns → 100% / 4 = 25% */
+    border: 0.1px solid black;
+}
+
+/* Actual button styling */
+button {
+    height: 100%;
+    width: 100%;
+    border: 0.1px solid black;
+
+    /* Responsive font size for numbers/symbols to shrink with screen */
+    font-size: clamp(1rem, 5vw, 2.5rem);
+    background-color: #85ffc7;
+    cursor: pointer;
+}
